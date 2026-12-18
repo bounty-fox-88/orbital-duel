@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Duel — Cards of the Star Cartographer</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<main id="stage" aria-label="Orbital Duel card game">
+  <div id="nebula" aria-hidden="true"></div>
+  <header id="hud">
+    <section class="duelist foe-panel">
+      <div class="avatar foe-avatar" aria-hidden="true">☾</div>
+      <div>
+        <h2>Vesper, the Eclipse Cartographer</h2>
+        <div class="life-row"><span>Life</span><div class="life-bar"><i id="foe-life-fill"></i></div><strong id="foe-life">20</strong></div>
+      </div>
+      <div class="stars" id="foe-stars" title="Lane stars">☆☆☆</div>
+    </section>
+    <section id="round-box">
+      <div id="round-label">ROUND 1 / 6</div>
+      <div id="energy-label">◆◆◆ energy</div>
+      <div id="phase-label">Your move</div>
+    </section>
+    <section class="duelist hero-panel">
+      <div class="stars" id="hero-stars" title="Lane stars">☆☆☆</div>
+      <div>
+        <h2>You, Keeper of the Observable</h2>
+        <div class="life-row"><span>Life</span><div class="life-bar hero"><i id="hero-life-fill"></i></div><strong id="hero-life">20</strong></div>
+      </div>
+      <div class="avatar hero-avatar" aria-hidden="true">✦</div>
+    </section>
+  </header>
+
+  <section id="foe-hand-wrap">
+    <span class="hand-label">VESPER'S HAND — read it, counter it</span>
+    <div id="foe-hand" class="hand foe-hand"></div>
+  </section>
+
+  <section id="table" aria-label="Three orbit lanes"></section>
+
+  <aside id="side-panel">
+    <h3>How a duel works</h3>
+    <p>Play cards into the <b>3 orbit lanes</b>. Higher power wins the lane: the loser takes the difference as damage and the winner claims a star.</p>
+    <p class="cycle"><span class="suit-star">★ Star</span> beats <span class="suit-moon">☾ Moon</span> beats <span class="suit-comet">☄ Comet</span> beats <span class="suit-void">◉ Void</span> beats <span class="suit-star">★ Star</span> <b>(+2 power)</b></p>
+    <p>Most stars after 6 rounds wins — or empty Vesper's life first. <b>Constellation:</b> fill all 3 lanes with one suit for +2 power each.</p>
+    <p id="coach">Coach: counter the suit Vesper shows — the cycle is on the left of this panel.</p>
+    <div id="log" aria-live="polite"></div>
+    <button id="end-turn" type="button">End turn <kbd>Space</kbd></button>
+    <div class="small-buttons">
+      <button id="restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="mute" type="button">Sound on <kbd>M</kbd></button>
+    </div>
+    <p class="keys">Keys <kbd>1</kbd>–<kbd>5</kbd> pick a card · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> choose lane</p>
+  </aside>
+
+  <section id="hero-hand-wrap">
+    <span class="hand-label">YOUR HAND — click a card, then a lane</span>
+    <div id="hero-hand" class="hand hero-hand"></div>
+  </section>
+
+  <section id="overlay" class="overlay show">
+    <div class="overlay-card">
+      <div class="orbit-ring" aria-hidden="true"><i></i></div>
+      <p class="eyebrow">AN ORIGINAL CARD DUEL BENEATH A RUSTING MOON</p>
+      <h1>ORBITAL<br><span>DUEL</span></h1>
+      <p class="tagline">Out-read Vesper across three orbit lanes. Every suit beats another, every lane is a wager, and the stars remember who blinked.</p>
+      <div class="title-suits" aria-hidden="true">
+        <span class="suit-star">★</span><span class="suit-moon">☾</span><span class="suit-comet">☄</span><span class="suit-void">◉</span>
+      </div>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" data-difficulty="story">Story</button>
+        <button type="button" data-difficulty="duel" class="chosen">Duel</button>
+        <button type="button" data-difficulty="eclipse">Eclipse</button>
+      </div>
+      <button id="start" type="button">Begin the duel <kbd>Enter</kbd></button>
+      <p class="overlay-keys">Mouse or keyboard · 6 rounds · no two hands alike</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
